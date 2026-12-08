@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raphael Torres — Electrician</title>
+  <style>
+    /* ==========================================================================
+       Base & Theme Variables
+       Clean white minimalist aesthetic inspired by simple academic/portfolio pages
+       ========================================================================== */
+    :root {
+      --bg-color: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555555;
+      --border-color: #e6e6e6;
+      --accent-color: #000000;
+      --pill-bg: #f7f7f7;
+      --max-width: 760px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       Top Navigation Bar
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .site-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       Main Layout & Hero Section
+       ========================================================================== */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-role {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Content Sections
+       ========================================================================== */
+    section {
+      padding: 38px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 18px;
+      color: var(--accent-color);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry {
+      margin-bottom: 28px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-meta {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       Skills & Languages
+       ========================================================================== */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
+    .skills-grid li {
+      margin-bottom: 0;
+      padding: 5px 12px;
+      font-size: 0.9rem;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    .sub-heading {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Interests & Contact
+       ========================================================================== */
+    .muted-note {
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .contact-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Responsive Adjustments
+       ========================================================================== */
+    @media (max-width: 600px) {
+      main {
+        padding: 32px 18px 64px;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .profile-photo {
+        width: 120px;
+        height: 120px;
+      }
+
+      .hero-info h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Menu -->
+  <header>
+    <div class="nav-container">
+      <a class="site-title" href="#top">Raphael Torres</a>
+      <nav aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Top Profile Header with Photo -->
+    <div class="hero">
+      <img class="profile-photo" src="photo.jpg" alt="Raphael Torres" />
+      <div class="hero-info">
+        <h1>Raphael Torres</h1>
+        <p class="hero-role">Electrician</p>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        Dedicated apprentice electrician with experience in assisting installation and maintenance of electrical systems. Known for exceptional attention to detail, effectively troubleshooting issues, and enhancing customer satisfaction through reliable support and adherence to safety regulations.
+      </p>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <h3>Apprentice Electrician — Valcourt Electrical Inc.</h3>
+        <div class="entry-meta">Westford, MA &middot; 2024–Present</div>
+        <ul>
+          <li>Assisted in installation and maintenance of electrical systems in residential, commercial, and industrial settings.</li>
+          <li>Collaborated with senior electricians to troubleshoot electrical issues efficiently.</li>
+          <li>Assisted in the successful completion of various residential, commercial, and industrial projects by providing reliable support to journeyman/master electricians.</li>
+          <li>Learned and followed latest electrical codes and regulations to deliver compliant electrical systems.</li>
+          <li>Tested continuity of circuits using test equipment to verify compatibility and safety of systems following installation, replacement, or repair.</li>
+          <li>Read and interpret blueprints and electrical schematics to determine layout of electrical systems.</li>
+          <li>Enhanced customer satisfaction by addressing and resolving electrical issues promptly and professionally.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3>Summer Apprenticeship Job — Greater Lowell Technical Highschool</h3>
+        <div class="entry-meta">Tynsborough, MA &middot; July–August 2024</div>
+        <p>
+          Worked over the summer with the in house electrician to futher my skills in the electrical trade. Assisting around the school with the electrical jobs we had to finish before the start of the school year.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects Section (Accomplishments from Resume) -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="entry">
+        <h3>Accomplishments — Valcourt Electrical Inc.</h3>
+        <div class="entry-meta">Westford, MA</div>
+        <ul>
+          <li>Installing new 480 volt service for a water pump building at Nashoba Ski Area Westford, MA</li>
+          <li>Installing new flood lights at the mini golf course and parking lot area&rsquo;s at Kimball Farm Westford, MA</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills & Languages Section -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills-grid">
+        <li>Hand and power tools</li>
+        <li>Attention to detail</li>
+        <li>Problem-solving</li>
+        <li>Customer service</li>
+        <li>Conduit bending</li>
+        <li>Residential, Commercial, Industrial wiring</li>
+        <li>Circuit diagrams</li>
+        <li>Blueprint reading</li>
+        <li>OSHA guidelines</li>
+        <li>Troubleshooting</li>
+        <li>Hot Works Certificate</li>
+      </ul>
+
+      <div class="sub-heading">Languages</div>
+      <ul>
+        <li>English: Fluent</li>
+        <li>Portuguese (Brazil): Fluent</li>
+      </ul>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="entry">
+        <h3>University of Massachusetts Lowell</h3>
+        <div class="entry-meta">2025–Present</div>
+        <ul>
+          <li>Bachelor of Science: Business Administration</li>
+          <li>Current GPA 3.713</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <h3>Greater Lowell Technical High School</h3>
+        <div class="entry-meta">2021–2025</div>
+        <ul>
+          <li>Electrical</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests">
+      <h2>Interests</h2>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        <a class="contact-link" href="mailto:raphael978torres@gmail.com">raphael978torres@gmail.com</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Raphael Torres
+  </footer>
+</body>
+</html>
